@@ -35,4 +35,4 @@ initial_state = {'question':'How far is earth from Sun ? '}
 
 final_state = workflow.invoke(initial_state)
 
-print(final_state['answer'].text)
+print(final_state['answer'])
