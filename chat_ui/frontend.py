@@ -1,6 +1,6 @@
 import streamlit as st
 from langchain_core.messages import BaseMessage, HumanMessage
-from backend import workflow
+from backend import workflow,retrieve_all_threads
 import uuid
 
 def generate_new_chat():
@@ -27,7 +27,8 @@ if 'message_history' not in st.session_state:
     st.session_state['message_history']=[]
 
 if 'thread_list' not in st.session_state:
-    st.session_state['thread_list']=[]
+    thread_list = retrieve_all_threads()
+    st.session_state['thread_list']=thread_list
 
 if 'thread_id' not in st.session_state:
     st.session_state['thread_id']=uuid.uuid4()
